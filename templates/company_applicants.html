@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applicants - InternConnect</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        InternConnect
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'company_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'post_internship' %}">
+            Post Internship
+        </a>
+
+        <a href="{% url 'company_applicants' %}">
+            Applicants
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- APPLICANTS SECTION -->
+
+<section class="internship-section">
+
+    <div class="internship-container">
+
+
+        <!-- HEADING -->
+
+        <div class="internship-heading">
+
+            <h1>
+                Internship <span>Applicants</span>
+            </h1>
+
+            <p>
+                View and manage students who applied for your internships.
+            </p>
+
+        </div>
+
+
+
+        <!-- APPLICANTS -->
+
+        {% if applications %}
+
+
+        <div class="internship-grid">
+
+
+            {% for application in applications %}
+
+
+            <div class="internship-card">
+
+
+                <!-- STUDENT NAME -->
+
+                <div class="internship-top">
+
+                    <div>
+
+                        <h2>
+                            {{ application.student_name }}
+                        </h2>
+
+                        <p class="company-name">
+                            {{ application.student_email }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INTERNSHIP -->
+
+                <p class="internship-description">
+
+                    <strong>Internship:</strong>
+
+                    {{ application.internship_title }}
+
+                </p>
+
+
+
+                <!-- COMPANY + STATUS -->
+
+                <div class="internship-info">
+
+                    <span>
+                        🏢 {{ application.company }}
+                    </span>
+
+                    <span>
+                        📌 Status: {{ application.status }}
+                    </span>
+
+                </div>
+
+
+
+                <!-- ACCEPT / REJECT -->
+
+                {% if application.status == "Pending" %}
+
+
+                <div class="application-actions">
+
+
+                    <a
+                        href="{% url 'update_application_status' application.student_email application.internship_title 'Accepted' %}"
+                        class="primary-btn"
+                    >
+                        Accept
+                    </a>
+
+
+                    <a
+                        href="{% url 'update_application_status' application.student_email application.internship_title 'Rejected' %}"
+                        class="secondary-btn"
+                    >
+                        Reject
+                    </a>
+
+
+                </div>
+
+
+                {% else %}
+
+
+                <p class="application-status">
+
+                    Application has been
+
+                    <strong>
+                        {{ application.status }}
+                    </strong>.
+
+                </p>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- NO APPLICANTS -->
+
+        <div class="no-internships">
+
+            <h2>
+                No Applicants Yet
+            </h2>
+
+            <p>
+                Students who apply for your internships will appear here.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 InternConnect. All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

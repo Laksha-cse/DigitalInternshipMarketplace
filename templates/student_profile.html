@@ -1,0 +1,253 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - InternConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            InternConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Internships</a>
+            <a href="#">My Applications</a>
+            <a href="#">Profile</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="/" class="login-btn">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- PROFILE SECTION -->
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <h1>My Profile 👤</h1>
+
+            <p class="register-subtitle">
+                Complete your profile to find better internship matches.
+            </p>
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- FULL NAME -->
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- COLLEGE -->
+                <div class="form-group">
+
+                    <label for="college">
+                        College
+                    </label>
+
+                    <input
+                        type="text"
+                        id="college"
+                        name="college"
+                        placeholder="Enter your college name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- COURSE -->
+                <div class="form-group">
+
+                    <label for="course">
+                        Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="course"
+                        name="course"
+                        placeholder="Example: B.E. Computer Science"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- YEAR -->
+                <div class="form-group">
+
+                    <label for="year">
+                        Year of Study
+                    </label>
+
+                    <select
+                        id="year"
+                        name="year"
+                        required
+                    >
+
+                        <option value="">
+                            Select your year
+                        </option>
+
+                        <option value="1">
+                            1st Year
+                        </option>
+
+                        <option value="2">
+                            2nd Year
+                        </option>
+
+                        <option value="3">
+                            3rd Year
+                        </option>
+
+                        <option value="4">
+                            4th Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SKILLS -->
+                <div class="form-group">
+
+                    <label for="skills">
+                        Technical Skills
+                    </label>
+
+                    <input
+                        type="text"
+                        id="skills"
+                        name="skills"
+                        placeholder="Example: Python, Django, SQL, MongoDB"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ABOUT -->
+                <div class="form-group">
+
+                    <label for="about">
+                        About Me
+                    </label>
+
+                    <textarea
+                        id="about"
+                        name="about"
+                        rows="5"
+                        placeholder="Tell companies about yourself..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SAVE BUTTON -->
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    Save Profile
+                </button>
+
+            </form>
+
+
+            <p class="login-text">
+
+                Your skills will be used for
+                <strong>skill-based internship matching.</strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>
+                InternConnect
+            </h3>
+
+            <p>
+                Connecting students with opportunities
+                and companies with talent.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 InternConnect. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

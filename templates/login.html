@@ -1,0 +1,126 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - InternConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            InternConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Internships</a>
+            <a href="#">How It Works</a>
+            <a href="#">About</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="{% url 'register' %}" class="login-btn">
+                Register
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- Login Section -->
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <h1>Welcome Back</h1>
+
+            <p class="register-subtitle">
+                Login to continue your career journey.
+            </p>
+
+
+            {% if error %}
+                <p style="color: red; margin-bottom: 15px;">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- Register Link -->
+            <p class="login-text">
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}">
+                    Register here
+                </a>
+
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Internships - InternConnect</title>
+
+    {% load static %}
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        InternConnect
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'student_profile' %}">
+            My Profile
+        </a>
+
+        <a href="{% url 'internships' %}">
+            Internships
+        </a>
+
+        <a href="{% url 'my_applications' %}">
+            My Applications
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- INTERNSHIP SECTION -->
+
+<section class="internship-section">
+
+
+    <div class="internship-container">
+
+
+        <!-- HEADING -->
+
+        <div class="internship-heading">
+
+            <h1>
+                Find Your
+                <span>Internship</span>
+            </h1>
+
+            <p>
+                Discover internships that match
+                your skills and career goals.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <form
+            method="GET"
+            class="search-filter-form"
+        >
+
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search internship or company"
+                value="{{ request.GET.search }}"
+            >
+
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Location"
+                value="{{ request.GET.location }}"
+            >
+
+
+            <input
+                type="text"
+                name="skill"
+                placeholder="Skill e.g. Python"
+                value="{{ request.GET.skill }}"
+            >
+
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Search
+            </button>
+
+
+            <a
+                href="{% url 'internships' %}"
+                class="secondary-btn"
+            >
+                Clear
+            </a>
+
+
+        </form>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+            <div class="no-internships">
+
+                <h2>
+                    {{ error }}
+                </h2>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- INTERNSHIP CARDS -->
+
+        {% if internships %}
+
+
+            <div class="internship-grid">
+
+
+                {% for internship in internships %}
+
+
+                    <div class="internship-card">
+
+
+                        <!-- TITLE -->
+
+                        <div class="internship-top">
+
+                            <div>
+
+                                <h2>
+                                    {{ internship.title }}
+                                </h2>
+
+                                <p class="company-name">
+                                    {{ internship.company }}
+                                </p>
+
+                            </div>
+
+
+                            <!-- MATCH PERCENTAGE -->
+
+                            <div class="match-badge">
+
+                                {{ internship.match_percentage }}%
+                                Match
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <p class="internship-description">
+
+                            {{ internship.description }}
+
+                        </p>
+
+
+                        <!-- INFORMATION -->
+
+                        <div class="internship-info">
+
+
+                            <span>
+                                📍 {{ internship.location }}
+                            </span>
+
+
+                            <span>
+                                ⏳ {{ internship.duration }}
+                            </span>
+
+
+                            <span>
+                                💰 {{ internship.stipend }}
+                            </span>
+
+
+                        </div>
+
+
+                        <!-- SKILLS -->
+
+                        <div class="skills-container">
+
+
+                            <strong>
+                                Required Skills:
+                            </strong>
+
+
+                            <div class="skills-list">
+
+
+                                {% for skill in internship.skills %}
+
+                                    <span class="skill-tag">
+                                        {{ skill }}
+                                    </span>
+
+                                {% endfor %}
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- APPLY BUTTON -->
+
+                        <div class="internship-actions">
+
+
+                            <a
+                                href="{% url 'apply_internship' internship_id=internship.id %}"
+                                class="primary-btn"
+                            >
+                                Apply Now
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- NO RESULTS -->
+
+            <div class="no-internships">
+
+                <h2>
+                    No Internships Found
+                </h2>
+
+                <p>
+                    Try changing your search,
+                    location or skill.
+                </p>
+
+
+                <br>
+
+
+                <a
+                    href="{% url 'internships' %}"
+                    class="primary-btn"
+                >
+                    View All Internships
+                </a>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 InternConnect.
+        All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

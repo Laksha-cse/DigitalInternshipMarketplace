@@ -1,0 +1,293 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - InternConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            InternConnect
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="{% url 'internships' %}">
+                Internships
+            </a>
+
+            <a href="{% url 'my_applications' %}">
+                My Applications
+            </a>
+
+            <a href="{% url 'student_profile' %}">
+                Profile
+            </a>
+
+        </div>
+
+        <div class="nav-buttons">
+
+            <a href="{% url 'logout' %}" class="login-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-container">
+
+
+            <!-- WELCOME -->
+
+            <div class="dashboard-header">
+
+                <div>
+
+                    <h1>
+                        Welcome, Student! 👋
+                    </h1>
+
+                    <p>
+                        Find internships that match your skills
+                        and start building your career.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'internships' %}" class="primary-btn">
+                    Browse Internships
+                </a>
+
+            </div>
+
+
+            <!-- DASHBOARD CARDS -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- PROFILE -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        👤
+                    </div>
+
+                    <h2>
+                        My Profile
+                    </h2>
+
+                    <p>
+                        Add your personal details, education
+                        and technical skills.
+                    </p>
+
+                    <a href="{% url 'student_profile' %}" class="card-btn">
+                        My Profile
+                    </a>
+
+                </div>
+
+
+                <!-- INTERNSHIPS -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        💼
+                    </div>
+
+                    <h2>
+                        Find Internships
+                    </h2>
+
+                    <p>
+                        Explore internship opportunities
+                        based on your skills.
+                    </p>
+
+                    <a href="{% url 'internships' %}" class="card-btn">
+                        Explore
+                    </a>
+
+                </div>
+
+
+                <!-- APPLICATIONS -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        📄
+                    </div>
+
+                    <h2>
+                        My Applications
+                    </h2>
+
+                    <p>
+                        Track the internships you have
+                        applied for.
+                    </p>
+
+                    <a href="{% url 'my_applications' %}" class="card-btn">
+                        View Applications
+                    </a>
+
+                </div>
+
+
+                <!-- SKILL MATCHING -->
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-icon">
+                        🎯
+                    </div>
+
+                    <h2>
+                        Skill Matching
+                    </h2>
+
+                    <p>
+                        Discover internships that match
+                        your technical skills.
+                    </p>
+
+                    <a href="{% url 'internships' %}" class="card-btn">
+                        View Matches
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIVITY -->
+
+            <div class="stats-section">
+
+                <h2>
+                    Your Internship Activity
+                </h2>
+
+                <div class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            0
+                        </h3>
+
+                        <p>
+                            Applications
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            0
+                        </h3>
+
+                        <p>
+                            Shortlisted
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            0
+                        </h3>
+
+                        <p>
+                            Accepted
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>
+                            0
+                        </h3>
+
+                        <p>
+                            Skill Matches
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>
+                InternConnect
+            </h3>
+
+            <p>
+                Connecting students with opportunities
+                and companies with talent.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 InternConnect. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

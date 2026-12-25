@@ -1,0 +1,244 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternConnect - Find Your Internship</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            InternConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Internships</a>
+            <a href="#">How It Works</a>
+            <a href="#">About</a>
+        </div>
+
+        <div class="nav-buttons">
+
+            <!-- LOGIN BUTTON -->
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+            <!-- REGISTER BUTTON -->
+            <a href="{% url 'register' %}" class="register-btn">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Find Internships That
+                <span>Match Your Skills</span>
+            </h1>
+
+            <p>
+                Discover internship opportunities based on your
+                skills, interests and career goals.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#" class="primary-btn">
+                    Find Internships
+                </a>
+
+                <a href="{% url 'register' %}" class="secondary-btn">
+                    Hire Talent
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO CARD -->
+        <div class="hero-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h3>Python Developer</h3>
+                    <p>Tech Solutions Pvt Ltd</p>
+                </div>
+
+                <span class="match-badge">
+                    85% Match
+                </span>
+
+            </div>
+
+            <p class="card-description">
+                Looking for a passionate Python developer intern
+                to work on real-world projects.
+            </p>
+
+            <div class="skills">
+
+                <span>Python</span>
+                <span>Django</span>
+                <span>MongoDB</span>
+
+            </div>
+
+            <div class="match-bar">
+
+                <div class="match-progress"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <div class="section-heading">
+
+            <h2>
+                Everything You Need
+                <span>to Grow</span>
+            </h2>
+
+            <p>
+                InternConnect connects students with companies
+                and creates better internship opportunities.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <!-- FEATURE 1 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Easy Internship Search
+                </h3>
+
+                <p>
+                    Search and discover internships based on
+                    your interests and career goals.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Skill-Based Matching
+                </h3>
+
+                <p>
+                    Find internships that match your existing
+                    technical skills.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    Industry Connection
+                </h3>
+
+                <p>
+                    Connect students with companies and
+                    industry professionals.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE 4 -->
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Career Growth
+                </h3>
+
+                <p>
+                    Gain practical experience and build your
+                    professional career.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>
+                InternConnect
+            </h3>
+
+            <p>
+                Connecting students with opportunities
+                and companies with talent.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 InternConnect. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

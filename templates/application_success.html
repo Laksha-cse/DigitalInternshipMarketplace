@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Submitted - InternConnect</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            InternConnect
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'internships' %}">Internships</a>
+            <a href="{% url 'student_profile' %}">Profile</a>
+        </div>
+
+    </nav>
+
+
+    <section class="register-section">
+
+        <div class="register-container">
+
+            <h1>
+                Application Submitted! 🎉
+            </h1>
+
+            <p class="register-subtitle">
+                Your application has been successfully submitted.
+            </p>
+
+            <div class="dashboard-card">
+
+                <h2>
+                    {{ internship.title }}
+                </h2>
+
+                <p>
+                    Company: {{ internship.company }}
+                </p>
+
+                <p>
+                    Your application status:
+                    <strong>Pending</strong>
+                </p>
+
+            </div>
+
+            <br>
+
+            <a href="{% url 'internships' %}" class="primary-btn">
+                Back to Internships
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

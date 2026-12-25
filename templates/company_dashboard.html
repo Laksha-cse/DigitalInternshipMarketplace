@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Dashboard - InternConnect</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        InternConnect
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            Home
+        </a>
+
+        <a href="{% url 'company_dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'post_internship' %}">
+            Post Internship
+        </a>
+
+        <a href="{% url 'company_applicants' %}">
+            Applicants
+        </a>
+
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="dashboard-section">
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-header">
+
+            <h1>
+                Welcome, {{ company.name }}! 🏢
+            </h1>
+
+            <p>
+                Manage your internships and discover talented students.
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- COMPANY PROFILE -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    🏢
+                </div>
+
+                <h2>
+                    Company Profile
+                </h2>
+
+                <p>
+                    Manage your company information and profile.
+                </p>
+
+                <a href="#" class="primary-btn">
+                    View Profile
+                </a>
+
+            </div>
+
+
+            <!-- POST INTERNSHIP -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    📢
+                </div>
+
+                <h2>
+                    Post Internship
+                </h2>
+
+                <p>
+                    Create a new internship opportunity for students.
+                </p>
+
+                <a href="{% url 'post_internship' %}" class="primary-btn">
+                    Post Internship
+                </a>
+
+            </div>
+
+
+            <!-- MANAGE INTERNSHIPS -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    📋
+                </div>
+
+                <h2>
+                    Manage Internships
+                </h2>
+
+                <p>
+                    View and manage your posted internship opportunities.
+                </p>
+
+                <a href="#" class="primary-btn">
+                    Manage
+                </a>
+
+            </div>
+
+
+            <!-- APPLICANTS -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-icon">
+                    👥
+                </div>
+
+                <h2>
+                    Applicants
+                </h2>
+
+                <p>
+                    View students who have applied for your internships.
+                </p>
+
+                <a href="{% url 'company_applicants' %}" class="primary-btn">
+                    View Applicants
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+
+                <h3>0</h3>
+
+                <p>
+                    Internships Posted
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>0</h3>
+
+                <p>
+                    Total Applicants
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>0</h3>
+
+                <p>
+                    Active Internships
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 InternConnect. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+
+</html>
